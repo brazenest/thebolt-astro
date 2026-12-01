@@ -22,6 +22,15 @@ export const station = {
   code: 'bolt',
   /** Now-playing proxy (src/pages/api/nowplaying.ts) and its poll cadence. */
   nowPlaying: { api: '/api/nowplaying', pollMs: 15_000 },
+  /**
+   * Rotavox, where the station's SongRank community vote lives. Each rating is sent there too
+   * (src/lib/rotavox-rank.ts). The slug is the station's public address on Listeners › Widget,
+   * which works only while the widget is on there; unset, ratings stay on this site only.
+   */
+  rotavox: {
+    api: import.meta.env.PUBLIC_ROTAVOX_API || 'https://app.rotavox.com',
+    slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? '',
+  },
   /** Display wordmark casing. */
   wordmark: 'The BOLT',
   tagline: "Vegas's live rock radio. A ClubFM station.",

@@ -11,6 +11,8 @@
 import { boltFeed } from './feed';
 import { getOwnRating, setOwnRating, squares } from './own-rank';
 import type { BoltSnapshot, BoltNowPlaying } from '../lib/nowplaying/types';
+import { sendToRotavox } from '../lib/rotavox-rank';
+import { station } from '../config/station';
 
 declare global {
   interface Window {
@@ -126,7 +128,9 @@ function render(snapshot: BoltSnapshot): void {
 /**
  * Cast a rating for the track on air. Optimistic: the listener's own rating is stored and
  * reflected at once. The POST echoes the signed nonce so the vote can only land on the track
- * actually playing; the server writes it to the D1 ledger. A failure keeps the local rating.
+ * actually playing; the server writes it to the D1 ledger (the hourly digest reads it). The
+ * same rating goes to Rotavox, where the station's SongRank vote is kept. A failure on either
+ * keeps the local rating.
  */
 async function castRank(value: number): Promise<void> {
   const np = currentNp;
@@ -136,6 +140,8 @@ async function castRank(value: number): Promise<void> {
   setOwnRating(np.artist, np.title, value);
   paintRankState(np);
   if (status) status.textContent = `Rated ${RANK_LABELS[value - 1]}`;
+
+  void sendToRotavox(station.rotavox, { artist: np.artist, title: np.title }, value);
 
   const nonce = window.__boltNonce;
   if (!nonce) return; // unknown/degraded track — no authorisation to send; keep it local
