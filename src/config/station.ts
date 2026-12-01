@@ -25,11 +25,11 @@ export const station = {
   /**
    * Rotavox, where the station's SongRank community vote lives. Each rating is sent there too
    * (src/lib/rotavox-rank.ts). The slug is the station's public address on Listeners › Widget,
-   * which works only while the widget is on there; unset, ratings stay on this site only.
+   * which works only while the widget is on there. Set PUBLIC_ROTAVOX_SLUG to "" to stop sending.
    */
   rotavox: {
     api: import.meta.env.PUBLIC_ROTAVOX_API || 'https://app.rotavox.com',
-    slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? '',
+    slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? 'clubfm-the-bolt',
   },
   /** Display wordmark casing. */
   wordmark: 'The BOLT',
