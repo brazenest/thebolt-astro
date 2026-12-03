@@ -5,6 +5,10 @@
  * tap. The digest rolls it up hourly. Track names come from the `plays` log via a LEFT JOIN on
  * track_key (the full-log cron fills `plays`), so a rating is human-readable once that track
  * has been captured; until then it degrades to a short track key rather than failing.
+ *
+ * Ratings are kept for good (listener-trend history), but after RANK_ANONYMIZE_DAYS nothing
+ * ties one to a listener: anonymizeOldRanks swaps its ip_hash for `anon:<id>` (hourly cron),
+ * as Rotavox does with its own copy.
  */
 import type { D1Like } from './env';
 
@@ -51,4 +55,21 @@ export async function hourlyRollup(db: D1Like, sinceUnix: number): Promise<RankR
     ORDER BY n DESC, avg DESC`;
   const { results } = await db.prepare(q).bind(sinceUnix).all<RankRollupRow>();
   return results;
+}
+
+/** Days a rating stays tied to its listener's hashed address. Same as Rotavox's. */
+export const RANK_ANONYMIZE_DAYS = 90;
+
+/**
+ * Anonymizes every rating cast more than RANK_ANONYMIZE_DAYS before `nowUnix`: its ip_hash
+ * becomes `anon:<row id>`, unique to the row, so it can't be tied to the listener or to their
+ * other ratings. Track, value and time stay. Returns how many rows it changed.
+ */
+export async function anonymizeOldRanks(db: D1Like, nowUnix: number): Promise<number> {
+  const cutoff = nowUnix - RANK_ANONYMIZE_DAYS * 86_400;
+  const res = (await db
+    .prepare("UPDATE ranks SET ip_hash = 'anon:' || id WHERE created_at < ?1 AND ip_hash NOT LIKE 'anon:%'")
+    .bind(cutoff)
+    .run()) as { meta?: { changes?: number } } | undefined;
+  return res?.meta?.changes ?? 0;
 }

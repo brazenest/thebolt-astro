@@ -12,6 +12,7 @@
 import type { SSRManifest } from 'astro';
 import { createExports as createServerExports } from '@astrojs/cloudflare/entrypoints/server.js';
 import { runHourlyDigest } from './lib/server/digest';
+import { anonymizeOldRanks } from './lib/server/ranks-db';
 import { captureNowPlaying } from './lib/server/capture';
 import { generateAndPublish } from './lib/server/chart';
 import type { Env } from './lib/server/env';
@@ -34,6 +35,7 @@ export function createExports(manifest: SSRManifest) {
         // Triggers (wrangler.jsonc): "* * * * *" captures the on-air track into the plays
         // log; "0 * * * *" additionally sends the hourly SongRank digest. At :00 both fire as
         // separate events. Never await here — hand the work to the runtime so the cron returns.
+        // The hourly trigger also anonymizes SongRank ratings older than 90 days.
         // "0 9 * * 1" publishes the weekly airplay chart (Monday 09:00 UTC, as on the Next site).
         if (event.cron === WEEKLY_CHART_CRON) {
           ctx.waitUntil(
@@ -41,7 +43,17 @@ export function createExports(manifest: SSRManifest) {
               console.error('weekly chart publish failed:', err)
             )
           );
-        } else if (event.cron === '0 * * * *') ctx.waitUntil(runHourlyDigest(env));
+        } else if (event.cron === '0 * * * *') {
+          ctx.waitUntil(runHourlyDigest(env));
+          // SongRank ratings past 90 days lose their tie to the listener (ranks-db.ts).
+          if (env.DB) {
+            ctx.waitUntil(
+              anonymizeOldRanks(env.DB, Math.floor(Date.now() / 1000)).catch((err) =>
+                console.error('rank anonymize failed:', err)
+              )
+            );
+          }
+        }
         else ctx.waitUntil(captureNowPlaying(env));
       },
     },
