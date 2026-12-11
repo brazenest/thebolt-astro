@@ -25,6 +25,8 @@ interface ImportMetaEnv {
    *  public address there (Listeners › Widget). No slug = ratings aren't sent to Rotavox. */
   readonly PUBLIC_ROTAVOX_API?: string;
   readonly PUBLIC_ROTAVOX_SLUG?: string;
+  /** The Rotavox widget script (default /rotavox/widget/v1.js, served there by the Rotavox Site). */
+  readonly PUBLIC_ROTAVOX_WIDGET?: string;
   /** Build-time feature flags ("true" to enable). See station.features. */
   readonly DAYPART_ENABLED?: string;
   readonly SPINDEX_ENABLED?: string;

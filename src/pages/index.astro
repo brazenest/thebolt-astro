@@ -1,27 +1,35 @@
 ---
 /**
- * THE BOLT — home ("02 Shear v2", Nov 2026). Priority order: On air → Just played → Request.
+ * THE BOLT — home ("Signal", Dec 2026): the Rotavox widgets in the BOLT's own dress.
  *
- * The song areas ship as SUSPENSE — skeleton washes, never placeholder tracks; a production
- * page must not assert songs it isn't playing. scripts/onair.ts subscribes to THE BOLT's
- * now-playing feed (one poll, shared with the dock) and resolves each area on the first
- * snapshot: the live track, the just-played list, or the honest empty state.
+ * Priority order, as before: On air → Rate it → Just played → Request. Then the shows, the
+ * chart and the SwagShop.
  *
- * Reserved slots (station.features): the daypart label on the ON AIR row and the SPINDEX
- * track-file panel. Both off at launch.
+ * What comes from where:
+ *   Rotavox widgets   the song on air, SongRank, Just played and Request, from the station's
+ *                     Rotavox address (station.rotavox.slug). The script is served at
+ *                     thebolt.stream/rotavox/ by the Rotavox Site. Their colours are the BOLT's
+ *                     tokens (--rvx-* ← --bolt-*), so they follow the theme toggle; their type
+ *                     and shapes are set in styles/home.css through ::part(). SongRank votes
+ *                     and requests made here go to Rotavox only.
+ *   The BOLT          the player. listen="off" keeps the widgets' own Listen button out, so the
+ *                     dock stays the one place sound comes from; the hero's Listen live and its
+ *                     Free/Plus switch drive the dock (scripts/home.ts). Shows, chart, shop.
  *
- * Future (with live SPINDEX + tally infra): a listener-split bar under the SongRank buttons and
- * room-average squares on Just Played rows. Today the squares show THIS listener's own rating;
- * no endpoint exposes vote tallies.
+ * The widgets say "Loading…" until Rotavox first answers, then show the song, or say why
+ * there's nothing to show. They never show a song that isn't playing.
  */
 import Base from '../layouts/Base.astro';
 import SiteMast from '../components/SiteMast.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ContactDialog from '../components/ContactDialog.astro';
 import { station } from '../config/station';
+import { stationRange } from '../lib/shows';
 
-const rank = ['Hate', 'Dislike', 'Neutral', 'Like', 'Love'];
-const { daypart, spindex } = station.features;
+const slug = station.rotavox.slug;
+// Feeds with a mount: the ones the dock offers. The switch shows only when there's a choice.
+const feeds = station.stream.feeds.filter((f) => f.stream);
+const shows = station.shows.slice().sort((a, b) => a.start - b.start);
 ---
 
 <Base
@@ -33,66 +41,51 @@ const { daypart, spindex } = station.features;
 
     <main id="top">
       <!-- ON AIR -->
-      <section class="hero wrap" aria-labelledby="np-title" data-onair>
-        <div class="hero__bar">
-          <span class="tag"><span>On air</span></span>
-          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span class="hero__rule" aria-hidden="true"></span>
-          {daypart && <span class="slot-chip" data-daypart>Daypart · reserved</span>}
-        </div>
+      <section id="live" class="live wrap" aria-labelledby="live-h">
+        <h1 id="live-h" class="sr">{station.name}, on air now</h1>
+        <div class="live__main">
+          <rotavox-now-playing class="np" station={slug} listen="off"></rotavox-now-playing>
 
-        <div class="hero__main">
-          <div class="hero__meta">
-            <h1 id="np-title" class="np-title t-display" data-np-title>
-              <span class="skel skel--title"></span>
-            </h1>
-            <p class="np-artist t-label red-text" data-np-artist>
-              <span class="skel skel--artist"></span>
-            </p>
-            <p class="np-rel t-mono muted" data-np-release></p>
-          </div>
-          <div class="hero__art">
-            {/* Parallelogram sleeve. No src until the feed delivers real art; without art the
-                hatched field stands in (decorative, no fake label). */}
-            <div class="sleeve" data-sleeve data-has-art="false">
-              <img alt="" data-np-art decoding="async" />
-            </div>
-          </div>
-        </div>
-
-        <div class="rank" role="group" aria-labelledby="sr-label" data-rank>
-          <div class="rank__head">
-            <span class="rank__h">
-              <span id="sr-label" class="rank__title t-display">SongRank</span>
-              <span class="rank__cue t-label red-text">Rate it — tap a slant ↓</span>
-            </span>
-            <span class="rank__note t-mono muted" data-rank-note>Tap to rate</span>
-          </div>
-          <div class="rank__opts">
-            {
-              rank.map((label, i) => (
-                <button class="rank__btn" type="button" aria-pressed="false" value={String(i + 1)}>
-                  <span>{label}</span>
+          {
+            station.stream.primary && (
+              <div class="listen" data-listen>
+                <button class="listen__play" type="button" data-listen-toggle aria-pressed="false" aria-label={`Play ${station.name}`}>
+                  <svg class="i i--play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4l13 8-13 8z" fill="currentColor" />
+                  </svg>
+                  <svg class="i i--pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor" />
+                  </svg>
                 </button>
-              ))
-            }
-          </div>
-          <p class="sr" role="status" aria-live="polite" id="rank-status"></p>
+                <span class="listen__text">
+                  <span class="listen__h t-display" data-listen-word>Listen live</span>
+                  <span class="listen__sub t-mono muted">Keeps playing while you browse</span>
+                </span>
+                {feeds.length > 1 && (
+                  <span class="listen__feeds" role="group" aria-label="Stream quality">
+                    {feeds.map((f) => (
+                      <button
+                        type="button"
+                        class="listen__feed t-mono"
+                        data-pick-feed={f.id}
+                        aria-pressed={f.id === station.stream.defaultFeed ? 'true' : 'false'}
+                        aria-label={`${f.label}, ${f.detail}`}
+                      >
+                        {f.label} · {(f.detail ?? '').split(' ')[0]}
+                      </button>
+                    ))}
+                  </span>
+                )}
+              </div>
+            )
+          }
         </div>
 
-        {
-          spindex && (
-            <div class="spindex" data-spindex>
-              <span class="spindex__txt">
-                <span class="spindex__h t-mono">SPINDEX</span>
-                <span class="spindex__d muted">
-                  Track file — liner notes, chart history, listener takes
-                </span>
-              </span>
-              <span class="spindex__tag t-mono muted">Reserved</span>
-            </div>
-          )
-        }
+        <aside class="rate" aria-labelledby="rate-h">
+          <h2 id="rate-h" class="rate__h t-display">Rate this one</h2>
+          <p class="rate__copy muted">Your vote shapes what the BOLT plays. Votes count for 14 days.</p>
+          <rotavox-songrank class="sr-widget" station={slug}></rotavox-songrank>
+        </aside>
       </section>
 
       <!-- JUST PLAYED + REQUEST -->
@@ -100,49 +93,49 @@ const { daypart, spindex } = station.features;
         <div class="band__in wrap">
           <section id="played" class="played" aria-labelledby="jp-h">
             <h2 id="jp-h" class="band__h t-display">Just played</h2>
-            <ol class="rows" data-history>
-              {/* Suspense rows — replaced by real history (or an honest empty state) on the
-                  first snapshot. Never placeholder songs. */}
-              {
-                Array.from({ length: 5 }).map(() => (
-                  <li class="row">
-                    <span class="row__t">
-                      <span class="skel skel--t" />
-                    </span>
-                    <span class="row__trk">
-                      <span class="skel skel--trk" />
-                    </span>
-                    <span />
-                  </li>
-                ))
-              }
-            </ol>
+            <rotavox-recent class="recent" station={slug} heading=""></rotavox-recent>
             <a class="slant" href="/log"><span>Full log →</span></a>
           </section>
 
           <section id="request" class="req" aria-labelledby="rq-h">
             <h2 id="rq-h" class="band__h t-display">Request</h2>
-            <p class="req__copy muted">Name the track. The studio sees it right away.</p>
-            <form class="req__form" method="post" action="/api/request" data-request-form>
-              <label class="req__label t-label" for="req">Song &amp; artist</label>
-              <input
-                id="req"
-                class="req__input"
-                name="song"
-                type="text"
-                placeholder="Song — Artist"
-                required
-                maxlength="120"
-                autocomplete="off"
-              />
-              {/* Honeypot — hidden from people, tempting to bots. A filled value is dropped server-side. */}
-              <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <button class="slant slant--red req__send" type="submit"><span>Send it</span></button>
-              <p class="status sr" role="status" aria-live="polite" data-request-status></p>
-            </form>
+            <p class="req__copy muted">Find the song in the BOLT's library and ask for it.</p>
+            <rotavox-request class="request" station={slug} heading=""></rotavox-request>
           </section>
         </div>
       </div>
+
+      <!-- SHOWS -->
+      <section id="shows" class="shows wrap" aria-labelledby="sh-h">
+        <h2 id="sh-h" class="shows__h t-display">Every hour, live from Vegas</h2>
+        <ol class="shows__list" data-shows data-tz={station.timezone}>
+          {
+            shows.map((s) => (
+              <li class="show" data-start={s.start} data-end={s.end} data-name={s.name}>
+                <span class="show__when t-mono" data-when>
+                  {stationRange(s)} PT
+                </span>
+                <span class="show__name t-display">{s.name}</span>
+                <span class="show__now t-mono" data-now hidden>
+                  On air now
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- CHART + SHOP -->
+      <section class="cards wrap" aria-label="More from the BOLT">
+        <a class="card" href="/chart">
+          <span class="card__h t-display">This week's chart →</span>
+          <span class="card__d muted">The BOLT's airplay chart, out every Monday.</span>
+        </a>
+        <a class="card card--red" href={station.swagShop.url} target="_blank" rel="noopener">
+          <span class="card__h t-display">{station.swagShop.short} →</span>
+          <span class="card__d">Wear the station. Opens in a new tab, so the BOLT keeps playing here.</span>
+        </a>
+      </section>
     </main>
 
     <SiteFooter />
@@ -150,9 +143,9 @@ const { daypart, spindex } = station.features;
 
   <ContactDialog />
 
+  <script is:inline type="module" src={station.rotavox.widget}></script>
   <script>
-    import '../scripts/onair.ts';
-    import '../scripts/request.ts';
+    import '../scripts/home.ts';
     import '../scripts/contact.ts';
   </script>
 </Base>

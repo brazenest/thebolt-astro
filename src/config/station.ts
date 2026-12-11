@@ -30,6 +30,13 @@ export const station = {
   rotavox: {
     api: import.meta.env.PUBLIC_ROTAVOX_API || 'https://app.rotavox.com',
     slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? 'clubfm-the-bolt',
+    /**
+     * The Rotavox widget script, for the home page's song on air, SongRank, Just played and
+     * Request. In production thebolt.stream/rotavox/* is the Rotavox Site's Worker (site ADR-0001,
+     * option A), so it's same-origin. `astro dev` has no /rotavox: set PUBLIC_ROTAVOX_WIDGET to
+     * https://thebolt.stream/rotavox/widget/v1.js there.
+     */
+    widget: import.meta.env.PUBLIC_ROTAVOX_WIDGET || '/rotavox/widget/v1.js',
   },
   /** Display wordmark casing. */
   wordmark: 'The BOLT',
