@@ -169,12 +169,13 @@ rotavox-now-playing::part(progress-bar) {
 
 /* Rate this one: SongRank, beside the song on a wide screen, under it on a phone. */
 .rate {
-  flex: 1 1 320px;
+  flex: 1 1 380px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 22px 22px 6px;
+  /* Side padding gives way on small phones, so the five SongRank stops keep their width. */
+  padding: 22px clamp(16px, 5cqi, 22px) 6px;
   background: var(--bolt-panel);
   border-top: 4px solid var(--bolt-red);
 }
@@ -197,8 +198,9 @@ rotavox-songrank::part(rank-stop) {
   border: 2px solid var(--bolt-fg);
   font-stretch: var(--bolt-label-stretch);
   font-weight: 800;
-  /* NEUTRAL must fit five-up in the panel and on a 320px phone. */
-  font-size: 13px;
+  /* NEUTRAL must fit five-up in the panel (≥380px wide beside the title) and on a 320px phone. */
+  padding-inline: 0;
+  font-size: clamp(11px, 4.4cqi, 13px); /* the host is the container: cqi is the panel */
   letter-spacing: 0;
   text-transform: uppercase;
 }
