@@ -18,7 +18,7 @@ export interface Show {
 
 export const station = {
   name: 'The BOLT',
-  /** ClubFM network station code — keys the shared now-playing feed and dock tuning. */
+  /** CLUBFM network station code — keys the shared now-playing feed and dock tuning. */
   code: 'bolt',
   /** Now-playing proxy (src/pages/api/nowplaying.ts) and its poll cadence. */
   nowPlaying: { api: '/api/nowplaying', pollMs: 15_000 },
@@ -40,7 +40,7 @@ export const station = {
   },
   /** Display wordmark casing. */
   wordmark: 'The BOLT',
-  tagline: "Vegas's live rock radio. A ClubFM station.",
+  tagline: "Vegas's live rock radio. A CLUBFM station.",
   domain: 'thebolt.stream',
   url: 'https://thebolt.stream',
 
@@ -104,8 +104,6 @@ export const station = {
 
   /** Brand red — a spot ink, never the page field. See styles/tokens.css (--bolt-red). */
   accent: '#E10600',
-  /** ClubFM network tell, used sparingly. */
-  signal: '#00E8D0',
 
   fonts: {
     display: "'Archivo Variable'",

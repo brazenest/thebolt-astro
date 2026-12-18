@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Public website for THE BOLT — thebolt.stream, a ClubFM station.",
+  "description": "Public website for THE BOLT — thebolt.stream, a CLUBFM station.",
   "scripts": {
     "dev": "astro dev",
     "test": "vitest run",

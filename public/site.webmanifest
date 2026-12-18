@@ -1,7 +1,7 @@
 {
   "name": "The BOLT",
   "short_name": "The BOLT",
-  "description": "Vegas's live rock radio. A ClubFM station.",
+  "description": "Vegas's live rock radio. A CLUBFM station.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#101010",

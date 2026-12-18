@@ -23,7 +23,7 @@ function paintListen(detail?: Partial<PlayerStateDetail>): void {
   if (!box) return;
   const d = dock();
   const state = detail?.state ?? d?.dataset.state ?? 'paused';
-  // The dock may be playing another ClubFM station; only ours lights this button.
+  // The dock may be playing another CLUBFM station; only ours lights this button.
   const ours = (detail?.station ?? d?.dataset.stationCode ?? station.code) === station.code;
   const playing = ours && (state === 'playing' || state === 'buffering');
   const btn = box.querySelector<HTMLButtonElement>('[data-listen-toggle]');

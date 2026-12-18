@@ -135,6 +135,21 @@
 .foot {
   border-top: 1px solid var(--bolt-rule);
 }
+/* The CLUBFM stamp gets a row of its own, clear of the links. */
+.foot__stamp {
+  padding: 28px var(--bolt-gutter) 8px;
+}
+.stamp {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+.stamp__name {
+  fill: var(--bolt-fg);
+}
+.stamp__muted {
+  fill: var(--bolt-muted);
+}
 .foot__in {
   display: flex;
   flex-wrap: wrap;
