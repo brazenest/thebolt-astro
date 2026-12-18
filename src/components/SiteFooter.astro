@@ -1,8 +1,9 @@
 ---
 /**
- * THE BOLT — footer. Copyright, Chart, Listen, About, Contact, Privacy (opens the dialog), SwagShop, stream spec.
+ * THE BOLT — footer. The CLUBFM stamp, then copyright, Chart, Listen, About, Contact, Privacy (opens the dialog), SwagShop, stream spec.
  * SwagShop is a separate Shopify site; it opens in a new tab so the dock keeps playing here.
  */
+import NetworkStamp from './NetworkStamp.astro';
 import { station } from '../config/station';
 const year = new Date().getFullYear();
 // Stream spec per feed ("Stereo · 64k" / "Stereo · 192k Plus"); ui.ts shows the one the dock
@@ -15,8 +16,9 @@ const feedSpecs = Object.fromEntries(
 ---
 
 <footer class="foot">
+  <div class="foot__stamp wrap"><NetworkStamp /></div>
   <div class="foot__in wrap">
-    <span>© {year} Radiant Ventures · A CLUBFM station</span>
+    <span>© {year} Radiant Ventures</span>
     <span class="foot__links">
       <a href="/chart">Chart</a>
       <a href="/listen">Listen</a>

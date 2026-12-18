@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 
-// The Bolt — thebolt.stream, a ClubFM station. Deploy target: Cloudflare Workers via the
+// The Bolt — thebolt.stream, a CLUBFM station. Deploy target: Cloudflare Workers via the
 // Cloudflare adapter. Pages are static by default; API routes (request, rank, nowplaying
 // proxy) opt into on-demand rendering with `export const prerender = false`.
 export default defineConfig({

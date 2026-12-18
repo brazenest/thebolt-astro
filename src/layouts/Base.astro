@@ -29,8 +29,8 @@ interface Props {
   description?: string;
 }
 const {
-  title = `${station.name} — Vegas's Live Rock Radio | A ClubFM Station`,
-  description = `Listen live to ${station.name}, Vegas's rock radio — modern rock, new classics, and classic rock, streaming around the clock at ${station.domain}. A ClubFM station.`,
+  title = `${station.name} — Vegas's Live Rock Radio | A CLUBFM Station`,
+  description = `Listen live to ${station.name}, Vegas's rock radio — modern rock, new classics, and classic rock, streaming around the clock at ${station.domain}. A CLUBFM station.`,
 } = Astro.props;
 
 // Canonical always points at the production origin, whatever host served the request.
@@ -54,7 +54,7 @@ const schema = {
   },
   logo: new URL('/brand/the-bolt-lockup.png', Astro.site).href,
   image: ogImage.href,
-  parentOrganization: { '@type': 'Organization', name: 'ClubFM' },
+  parentOrganization: { '@type': 'Organization', name: 'CLUBFM' },
 };
 ---
 

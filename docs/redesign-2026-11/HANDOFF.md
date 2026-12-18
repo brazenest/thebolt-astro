@@ -49,7 +49,7 @@ Now-playing title: `clamp(38px, 12.4cqi, 116px)`, line-height 0.9. The mockup us
 3. **Just Played + Request band.** `--bolt-panel` field with a slanted top edge (`clip-path: polygon(0 7cqi,100% 0,100% 100%,0 100%)`).
    - **Just Played** (second priority): last 5 tracks, one row each. **Time** (mono, left) | **title over artist** (title semi-condensed bold, artist small uppercase mono) | **listener SongRank** as 5 small squares (filled = average rank, all red when 5/5) on the right. Then a skewed outlined "Full log →" button.
    - **Request** (third priority): heading, one line of copy, labeled input "Song & artist", and a skewed red "Send it" button. Uses the existing request pipeline.
-4. **Footer.** "© 2026 Radiant Ventures · A CLUBFM station", Contact (opens modal), SwagShop (https://swagshop.thebolt.stream), "Stereo · 64k".
+4. **Footer.** The CLUBFM stamp ("A CLUBFM station", 220px, in a row of its own; since December 2026, before that it was plain text), "© 2026 Radiant Ventures", Contact (opens modal), SwagShop (https://swagshop.thebolt.stream), "Stereo · 64k".
 5. **Dock.** Sticky bottom: red play button, "THE BOLT · LIVE" mono label with a small bolt, title — artist (ellipsized), and a volume control. 2px fg top rule. Its field is `--bolt-dock-bg`, which is light in light mode.
 
 ## Full log (`/log`)
