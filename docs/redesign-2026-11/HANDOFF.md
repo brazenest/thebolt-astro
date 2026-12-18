@@ -19,7 +19,7 @@ This is the chosen design for thebolt.stream. Implement it in the existing Astro
 2. **Red is a spot ink, never the page field.** Brand red `#E10600` for fills, the bolt, live state, the selected rating and the send button. Small red text uses `--bolt-red-text`, which is adjusted per mode to keep 4.5:1.
 3. **Logo:** the bolt leans 8° and the wordmark stays upright. Flat, one ink per shape: no gradient, glow, outline or shadow. Header uses `the-bolt_horizontal_currentColor.svg` inline. This replaces the old molten #FF3B1E gradient logo everywhere, including favicon, OG image and app icons.
 4. **The site never mentions music rotation categories or patterns.**
-5. **The player dock is the network's shared bottom dock**, skinned to the station. It owns the `<audio>` element and persists across navigation (Astro `transition:persist`). It shows **song title first, then artist** ("Crawl Back To My Coffin — Dayseeker"), the same order used everywhere.
+5. **The player dock is the network's shared bottom dock**, skinned to the station. It owns the `<audio>` element and persists across navigation (Astro `transition:persist`). It shows **song title first, then artist**, the same order used everywhere (since December 2026 on two lines, title over artist).
 6. No skeuomorphism, no serif display type, no Inter.
 7. Mobile-first. Desktop and tablet reflow (see Layout).
 
@@ -50,7 +50,7 @@ Now-playing title: `clamp(38px, 12.4cqi, 116px)`, line-height 0.9. The mockup us
    - **Just Played** (second priority): last 5 tracks, one row each. **Time** (mono, left) | **title over artist** (title semi-condensed bold, artist small uppercase mono) | **listener SongRank** as 5 small squares (filled = average rank, all red when 5/5) on the right. Then a skewed outlined "Full log →" button.
    - **Request** (third priority): heading, one line of copy, labeled input "Song & artist", and a skewed red "Send it" button. Uses the existing request pipeline.
 4. **Footer.** The CLUBFM stamp ("A CLUBFM station", 220px, in a row of its own; since December 2026, before that it was plain text), "© 2026 Radiant Ventures", Contact (opens modal), SwagShop (https://swagshop.thebolt.stream), "Stereo · 64k".
-5. **Dock.** Sticky bottom: red play button, "THE BOLT · LIVE" mono label with a small bolt, title — artist (ellipsized), and a volume control. 2px fg top rule. Its field is `--bolt-dock-bg`, which is light in light mode.
+5. **Dock.** Sticky bottom, built to CLUBFM's dock contract since December 2026 (before that: a square button, a "LIVE" label with a small bolt, title — artist on one line, and an fg top rule). Left to right: the red slanted play button, title over artist (ellipsized), a status word only for Buffering, Offline or Error (with Retry on an error), Free / Plus, volume labelled "Vol", and the FM pill, which stretches once when the song changes. 2px red top rule, and a red ring around the play button while playing. The slanted button is THE BOLT's written exception to CLUBFM's round one. Labels are in the network's DM Mono. Its field is `--bolt-dock-bg`, which is light in light mode.
 
 ## Full log (`/log`)
 

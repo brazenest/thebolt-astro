@@ -1,92 +1,43 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   THE BOLT — dock skin (Shear v2).
-   The dock is network chrome (@clubfm/player): same bar, same behaviour on every
-   station. THE BOLT supplies ink, faces and edges here — never by forking the
-   package. Standing rule: light is light, dark is dark — the dock follows the
-   page theme (light field in light mode), with a 2px fg rule on top.
+   THE BOLT — dock skin.
+   The dock is network chrome (@clubfm/player), built to CLUBFM's contract: same
+   bar, same parts, same behaviour on every station. THE BOLT supplies its red,
+   its title face and one written exception here, all through variables — never by
+   forking the package or overriding its rules. Standing rule: light is light, dark
+   is dark — the dock follows the page theme.
    ───────────────────────────────────────────────────────────────────────── */
 :root {
   --dock-h: 72px;
   --dock-max-w: var(--bolt-max-w);
 
   --dock-surface: var(--bolt-dock-bg);
-  --dock-rule: var(--bolt-fg);
   --dock-fg: var(--bolt-dock-fg);
   --dock-fg-muted: var(--bolt-dock-muted);
 
   /* Accent + on-accent are also passed inline by Base.astro (the dock wears the TUNED
-     station's ink); these are the fallbacks. */
+     station's ink); these are the fallbacks. The accent is the top rule and the ring. */
   --dock-accent: var(--bolt-red);
   --dock-on-accent: var(--bolt-on-red);
-  --dock-glow: transparent; /* flat brand: no glow on the live toggle */
 
-  --dock-radius: 0; /* nothing on this site is round */
-  --dock-feed-radius: 0;
-  --dock-press: 1; /* and nothing on it bounces */
-
+  /* The song title is in THE BOLT's face. Artist, status, Free/Plus and Vol are in the
+     network's DM Mono (the package default; Base.astro loads it). */
   --dock-font-title: var(--bolt-font);
-  --dock-font-artist: var(--bolt-font);
-  --dock-font-label: var(--bolt-mono);
+  --dock-title-weight: 800;
+  --dock-title-stretch: var(--bolt-title-stretch);
+
+  --dock-press: 1; /* nothing on this site bounces */
 }
 
-/* The few rules below override the package's scoped styles (which carry an extra
-   [data-astro-cid] attribute), so their selectors are deliberately doubled up. */
-
-/* Heavier top rule, per the design. */
-.dock.dock.dock {
-  border-top-width: 2px;
-}
-
-/* The play/pause icons lean with the bolt; the universal triangle/bars stay (listeners read
-   a bare bolt glyph as a logo, not a control). */
-.dock .dock__toggle .i.i {
-  transform: skewX(-8deg);
-}
-
-/* The live dot becomes a small bolt: fg ink when paused, red when live. Square-cornered. */
-.dock .dock__dot.dock__dot {
-  width: 9px;
-  height: 13px;
-  border-radius: 0;
-  -webkit-mask: url('/brand/mark.svg') center / contain no-repeat;
-  mask: url('/brand/mark.svg') center / contain no-repeat;
-}
-
-/* Mono floor is 12px sitewide (the package sets the status label at 10px). */
-.dock .dock__status.dock__status {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-}
-
-/* Small red text fails 4.5:1 on the dark dock field; "Live" reads in dock ink and the red
-   bolt beside it carries the live state. */
-.dock.dock[data-state='playing'] .dock__status.dock__status,
-.dock.dock[data-state='buffering'] .dock__status.dock__status {
-  color: var(--dock-fg);
-}
-
-/* Phones: the package hides the artist and shrinks the toggle to 40px. THE BOLT keeps
-   "Title — Artist" everywhere (ellipsized) and a 48px play target. The volume slider stays
-   hidden on phones (mobile browsers ignore page-set volume; hardware keys own it). */
-@media (max-width: 640px) {
-  .dock .dock__dash.dock__dash,
-  .dock .dock__artist.dock__artist {
-    display: inline;
-  }
-  .dock .dock__artist.dock__artist {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-  /* The song title wins the squeeze: the artist ellipsizes first, and a title too long for
-     the bar on its own ellipsizes at the bar's width. */
-  .dock .dock__title.dock__title {
-    flex: 0 0 auto;
-    max-width: 100%;
-  }
-  .dock .dock__toggle.dock__toggle {
-    width: 48px;
-    height: 48px;
-  }
+/* The exception, decided December 18, 2026: CLUBFM asks for a round play control on every
+   station. THE BOLT's is its own red slant, like the hero's Listen button, because nothing
+   on this site is round. On the dock, not :root, so it follows the tuned station's accent. */
+player-dock.dock {
+  --dock-toggle-bg: var(--dock-accent);
+  --dock-toggle-fg: var(--dock-on-accent);
+  --dock-toggle-radius: 0;
+  --dock-toggle-skew: var(--bolt-skew);
+  --dock-toggle-size: 48px;
+  --dock-toggle-inset: 4px; /* room for the lean and the ring */
 }
 
 /* Reserve the dock's space once, globally. */
@@ -95,16 +46,4 @@ body {
 }
 [id] {
   scroll-margin-bottom: calc(var(--dock-h) + 16px);
-}
-
-/* Free / Plus selector: same 12px mono floor as the status label. */
-.dock .dock__feeds .dock__feed.dock__feed {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-}
-/* Phones: the switch is one chip (FREE / PLUS), same mono floor. */
-@media (max-width: 640px) {
-  .dock .dock__feedcycle.dock__feedcycle {
-    font-size: 12px;
-  }
 }
