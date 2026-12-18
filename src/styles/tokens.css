@@ -1,7 +1,10 @@
 /* ─────────────────────────────────────────────────────────────────────────
    THE BOLT — design tokens ("02 Shear v2", Nov 2026).
-   Source of truth: docs/redesign-2026-11/design/tokens.css. Colours are
-   pre-checked for 4.5:1 in both modes — do not introduce new greys or reds.
+   Source of truth: docs/redesign-2026-11/design/tokens.css. The greys are the
+   CLUBFM network's Ink and Paper set (Dec 2026), shared with every station; the
+   reds are THE BOLT's own. Text pairs are pre-checked for 4.5:1 in both modes,
+   except small red text on dark panels (4.2:1): keep it off them. Do not
+   introduce new greys or reds.
 
    Theme: the pre-paint script in Base.astro always stamps data-theme on <html>
    (system preference, or the listener's 7-day choice). The media query below
@@ -11,18 +14,18 @@
    red is a spot ink, never the page field; square corners; one 8° lean.
    ───────────────────────────────────────────────────────────────────────── */
 :root {
-  --bolt-bg: #f4f4f4; /* page field */
-  --bolt-fg: #111111; /* primary text, heavy rules */
-  --bolt-muted: #5a5a5a; /* secondary text (≥4.5:1) */
-  --bolt-rule: #d2d2d2; /* dividers */
-  --bolt-panel: #e5e5e5; /* raised/sub panels (request band) */
-  --bolt-field: #e5e5e5; /* input fill */
+  --bolt-bg: #f3f3f1; /* page field (CLUBFM Paper) */
+  --bolt-fg: #0c0c0d; /* primary text, heavy rules (Ink) */
+  --bolt-muted: #5b5b61; /* secondary text, edges of controls (Fog) */
+  --bolt-rule: #d6d6d3; /* dividers only, never the sole edge of a control */
+  --bolt-panel: #ffffff; /* raised panels (White) */
+  --bolt-field: var(--bolt-panel); /* input fill */
   --bolt-red: #e10600; /* brand red: fills, bars, bolt, live */
   --bolt-red-text: #de0600; /* small red text (≥4.5:1) */
   --bolt-on-red: #ffffff; /* text on red fills */
-  --bolt-dock-bg: #e6e6e6; /* player dock field */
-  --bolt-dock-fg: #111111;
-  --bolt-dock-muted: #5c5c5c; /* dock secondary text */
+  --bolt-dock-bg: var(--bolt-panel); /* the player dock is a raised panel */
+  --bolt-dock-fg: var(--bolt-fg);
+  --bolt-dock-muted: var(--bolt-muted); /* dock secondary text */
   --bolt-scrim: rgba(0, 0, 0, 0.62); /* modal backdrop */
 
   --bolt-font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
@@ -42,30 +45,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bolt-bg: #101010;
-    --bolt-fg: #f4f4f4;
-    --bolt-muted: #9c9c9c;
-    --bolt-rule: #2e2e2e;
-    --bolt-panel: #1b1b1b;
-    --bolt-field: #1b1b1b;
+    --bolt-bg: #0c0c0d; /* Ink */
+    --bolt-fg: #f3f3f1; /* Paper */
+    --bolt-muted: #9a9aa1; /* Steel */
+    --bolt-rule: #2e2e33;
+    --bolt-panel: #1c1c1f;
     --bolt-red-text: #e83e39;
-    --bolt-dock-bg: #0a0a0a;
-    --bolt-dock-fg: #f4f4f4;
-    --bolt-dock-muted: #a2a2a2;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bolt-bg: #101010;
-  --bolt-fg: #f4f4f4;
-  --bolt-muted: #9c9c9c;
-  --bolt-rule: #2e2e2e;
-  --bolt-panel: #1b1b1b;
-  --bolt-field: #1b1b1b;
+  --bolt-bg: #0c0c0d; /* Ink */
+  --bolt-fg: #f3f3f1; /* Paper */
+  --bolt-muted: #9a9aa1; /* Steel */
+  --bolt-rule: #2e2e33;
+  --bolt-panel: #1c1c1f;
   --bolt-red-text: #e83e39;
-  --bolt-dock-bg: #0a0a0a;
-  --bolt-dock-fg: #f4f4f4;
-  --bolt-dock-muted: #a2a2a2;
   color-scheme: dark;
 }

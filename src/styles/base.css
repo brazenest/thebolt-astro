@@ -129,7 +129,7 @@ a {
 .chip {
   min-height: 44px;
   padding: 0 16px;
-  border: 2px solid var(--bolt-rule);
+  border: 2px solid var(--bolt-muted);
   background: transparent;
   color: var(--bolt-fg);
   font-family: var(--bolt-mono);

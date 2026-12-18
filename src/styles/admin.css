@@ -108,7 +108,7 @@
   min-height: 48px;
   padding: 12px 14px;
   background: var(--bolt-field);
-  border: 1px solid var(--bolt-rule);
+  border: 1px solid var(--bolt-muted);
   font-size: 16px;
 }
 

@@ -56,7 +56,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  /* fg, not red: --bolt-red-text on the panel field is ~4.0:1 (light) / ~4.25:1 (dark).
+  /* fg, not red: --bolt-red-text on the panel field is only ~4.2:1 in dark mode.
      The red EQ bars carry the live cue. */
   color: var(--bolt-fg);
 }
@@ -91,7 +91,7 @@
   min-height: 44px;
   padding: 0 14px;
   background: var(--bolt-field);
-  border: 1px solid var(--bolt-rule);
+  border: 1px solid var(--bolt-muted);
   font-size: 16px;
 }
 .log__find::placeholder {
