@@ -21,6 +21,9 @@ rotavox-schedule {
   --rvx-accent: var(--bolt-red);
   --rvx-on-accent: var(--bolt-on-red);
   --rvx-radius: 0;
+  /* Nothing on THE BOLT is round, and a control's edge is never the divider grey (widget v1.5). */
+  --rvx-control-radius: 0;
+  --rvx-control-line: var(--bolt-muted);
   --rvx-font: var(--bolt-font);
   --rvx-font-size: 16px;
 }
@@ -222,9 +225,13 @@ rotavox-now-playing::part(progress-bar) {
   --rvx-bg: var(--bolt-panel);
   --rvx-surface: var(--bolt-bg);
 }
-rotavox-songrank::part(rank-stop) {
+/* The five ratings are slants, as on the Listen button: here, and in the row Rate opens below. */
+rotavox-songrank::part(rank-stop),
+rotavox-recent::part(rank-stop) {
   min-height: 52px;
   border: 2px solid var(--bolt-fg);
+  border-radius: 0;
+  transform: skewX(var(--bolt-skew));
   font-stretch: var(--bolt-label-stretch);
   font-weight: 800;
   /* NEUTRAL must fit five-up in the panel (≥380px wide beside the title) and on a 320px phone. */
@@ -233,7 +240,8 @@ rotavox-songrank::part(rank-stop) {
   letter-spacing: 0;
   text-transform: uppercase;
 }
-rotavox-songrank::part(rank-stop-pressed) {
+rotavox-songrank::part(rank-stop-pressed),
+rotavox-recent::part(rank-stop-pressed) {
   border-color: var(--bolt-red);
 }
 
