@@ -12,8 +12,8 @@ importers:
         specifier: ^12.6.13
         version: 12.6.13(astro@5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0))(lightningcss@1.32.0)(yaml@2.9.0)
       '@clubfm/player':
-        specifier: github:brazenest/clubfm-player#8036a66
-        version: git+https://github.com/brazenest/clubfm-player.git#8036a663b08b5fb4291bd0077fa4fbdf1a159d94(astro@5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0))
+        specifier: github:brazenest/clubfm-player#4e10417
+        version: git+https://github.com/brazenest/clubfm-player.git#4e10417212d924fd048502740e9939c692088a98(astro@5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0))
       astro:
         specifier: ^5.18.2
         version: 5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0)
@@ -24,6 +24,9 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/dm-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/jetbrains-mono':
         specifier: ^5.3.0
         version: 5.3.0
@@ -152,9 +155,9 @@ packages:
   '@cloudflare/workers-types@4.20260702.1':
     resolution: {integrity: sha512-mOhf5TUEB1m2vPrxtqoIGfz0fUC9xyxRDx5gWHy5s+OCo6dcV+g7wI1R7gYCMFohhqF/2y2xeKVwMwCJjfn/WA==}
 
-  '@clubfm/player@git+https://github.com/brazenest/clubfm-player.git#8036a663b08b5fb4291bd0077fa4fbdf1a159d94':
-    resolution: {commit: 8036a663b08b5fb4291bd0077fa4fbdf1a159d94, repo: https://github.com/brazenest/clubfm-player.git, type: git}
-    version: 0.1.0
+  '@clubfm/player@git+https://github.com/brazenest/clubfm-player.git#4e10417212d924fd048502740e9939c692088a98':
+    resolution: {commit: 4e10417212d924fd048502740e9939c692088a98, repo: https://github.com/brazenest/clubfm-player.git, type: git}
+    version: 0.2.0
     peerDependencies:
       astro: '>=5'
 
@@ -821,6 +824,9 @@ packages:
 
   '@fontsource-variable/archivo@5.3.0':
     resolution: {integrity: sha512-HogK8FJelrD1o7TlZlkIVtHgc20bO5PZRWE7mUeUTdMN055alznQV6/00J00IBeu8FQAH4s3zW9UJNvKExXf+g==}
+
+  '@fontsource/dm-mono@5.3.1':
+    resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
 
   '@fontsource/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
@@ -3010,7 +3016,7 @@ snapshots:
 
   '@cloudflare/workers-types@4.20260702.1': {}
 
-  '@clubfm/player@git+https://github.com/brazenest/clubfm-player.git#8036a663b08b5fb4291bd0077fa4fbdf1a159d94(astro@5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0))':
+  '@clubfm/player@git+https://github.com/brazenest/clubfm-player.git#4e10417212d924fd048502740e9939c692088a98(astro@5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0))':
     dependencies:
       astro: 5.18.2(lightningcss@1.32.0)(rollup@4.62.2)(supports-color@10.2.2)(typescript@5.9.3)(yaml@2.9.0)
 
@@ -3375,6 +3381,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/archivo@5.3.0': {}
+
+  '@fontsource/dm-mono@5.3.1': {}
 
   '@fontsource/jetbrains-mono@5.3.0': {}
 
