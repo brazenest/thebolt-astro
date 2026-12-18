@@ -41,7 +41,7 @@ Now-playing title: `clamp(38px, 12.4cqi, 116px)`, line-height 0.9. The mockup us
 
 1. **Masthead.** Inline logo lockup (bolt + THE BOLT). Nav: Played (#played), Request (#request), and **Contact**, a skewed outlined button that opens the contact modal.
 2. **Hero / On air** (most prominent).
-   - Red skewed "ON AIR" tag, animated EQ bars and a full-width 2px rule. A **daypart slot** sits on this row, hidden behind a feature flag (`DAYPART_ENABLED=false`) but with its place reserved.
+   - Red skewed "ON AIR" tag, animated EQ bars and a full-width 2px rule. The **show on now** sits on this row, from Rotavox's schedule, and links to `/schedule` (since December 2026; before that it was a reserved daypart slot behind a flag).
    - Song **title**, then **artist** in red-text condensed caps, then album and year in mono.
    - **Album art** in a parallelogram (`clip-path: polygon(12% 0,100% 0,88% 100%,0 100%)`), full color. The mockup shows a labeled placeholder; real art comes from now-playing metadata.
    - **SongRank:** heading "SongRank" with the subline **"Rate it — tap a slant ↓"** in red text, and the listener's current pick ("You: Like") on the right. Below it are five parallelogram buttons (Hate / Dislike / Neutral / Like / Love), each `transform: skewX(-8deg)` with the label counter-skewed back upright. Each is a real `<button aria-pressed>` with a 2px fg border; the selected one is filled red with `--bolt-on-red` text. Under the buttons sits a slanted listener-split bar (5 segments sized by vote share, Love segment in red). The split data in the mockup is sample data; wire it to real tallies if the backend has them, otherwise hide the bar.
@@ -78,6 +78,6 @@ EQ bars (scaleY loop) and the live pulse. All motion is off under `prefers-reduc
 - [ ] Title before artist in the dock, the log strip and anywhere both appear on one line.
 - [ ] The dock survives navigation between `/` and `/log` without interrupting audio.
 - [ ] SongRank click, request submit and contact submit go through the existing backend, unchanged.
-- [ ] Daypart and SPINDEX slots are behind flags.
+- [ ] The SPINDEX slot is behind a flag.
 - [ ] Favicon, apple-touch-icon (180), manifest icons (192/512) and OG image are replaced with the files in `brand/png`.
 - [ ] Lighthouse a11y ≥ 95 on phone, light and dark.
