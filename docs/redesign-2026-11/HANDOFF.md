@@ -73,7 +73,7 @@ EQ bars (scaleY loop) and the live pulse. All motion is off under `prefers-reduc
 ## Accessibility and acceptance
 
 - [ ] All interactive elements are real `<button>`, `<a href>` or `<input>` with labels. Hit targets ≥ 44px.
-- [ ] Text contrast ≥ 4.5:1 in both modes. The tokens are pre-checked; don't introduce new grays or reds.
+- [ ] Text contrast ≥ 4.5:1 in both modes. The tokens are pre-checked; don't introduce new grays or reds. Since December 2026 the grays are the CLUBFM network's Ink and Paper set (the `.dc.html` references still show the old ones). Small red text stays off dark panels (4.2:1), and the divider gray is never the only edge of a control: inputs and filter buttons use `--bolt-muted`.
 - [ ] Light mode has no dark blocks and dark mode has no light blocks, apart from small buttons.
 - [ ] Title before artist in the dock, the log strip and anywhere both appear on one line.
 - [ ] The dock survives navigation between `/` and `/log` without interrupting audio.

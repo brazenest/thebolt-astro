@@ -1,18 +1,19 @@
 /* The BOLT — design tokens (from canvas direction "02 Shear v2", Nov 2026) */
+/* Greys: the CLUBFM network's Ink and Paper set since Dec 2026 (they replaced Shear's own). */
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap');
 
 :root {
-  --bolt-bg: #F4F4F4;  /* page field */
-  --bolt-fg: #111111;  /* primary text, heavy rules */
-  --bolt-muted: #5A5A5A;  /* secondary text (≥4.5:1) */
-  --bolt-rule: #D2D2D2;  /* dividers */
-  --bolt-panel: #E5E5E5;  /* raised/sub panels (request band) */
-  --bolt-field: #E5E5E5;  /* input fill */
+  --bolt-bg: #F3F3F1;  /* page field */
+  --bolt-fg: #0C0C0D;  /* primary text, heavy rules */
+  --bolt-muted: #5B5B61;  /* secondary text (≥4.5:1), edges of controls */
+  --bolt-rule: #D6D6D3;  /* dividers only, never the sole edge of a control */
+  --bolt-panel: #FFFFFF;  /* raised/sub panels (request band) */
+  --bolt-field: #FFFFFF;  /* input fill */
   --bolt-red: #E10600;  /* brand red: fills, bars, bolt, live */
   --bolt-red-text: #DE0600;  /* small red text (≥4.5:1) */
   --bolt-on-red: #FFFFFF;  /* text on red fills */
-  --bolt-dock-bg: #E6E6E6;  /* player dock field */
-  --bolt-dock-muted: #5C5C5C;  /* dock secondary text */
+  --bolt-dock-bg: #FFFFFF;  /* player dock field */
+  --bolt-dock-muted: #5B5B61;  /* dock secondary text */
   --bolt-scrim: rgba(0,0,0,0.62);  /* modal backdrop */
   --bolt-font: 'Archivo', system-ui, sans-serif;
   --bolt-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -26,33 +27,33 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-  --bolt-bg: #101010;  /* page field */
-  --bolt-fg: #F4F4F4;  /* primary text, heavy rules */
-  --bolt-muted: #9C9C9C;  /* secondary text (≥4.5:1) */
-  --bolt-rule: #2E2E2E;  /* dividers */
-  --bolt-panel: #1B1B1B;  /* raised/sub panels (request band) */
-  --bolt-field: #1B1B1B;  /* input fill */
+  --bolt-bg: #0C0C0D;  /* page field */
+  --bolt-fg: #F3F3F1;  /* primary text, heavy rules */
+  --bolt-muted: #9A9AA1;  /* secondary text (≥4.5:1), edges of controls */
+  --bolt-rule: #2E2E33;  /* dividers only, never the sole edge of a control */
+  --bolt-panel: #1C1C1F;  /* raised/sub panels (request band) */
+  --bolt-field: #1C1C1F;  /* input fill */
   --bolt-red: #E10600;  /* brand red: fills, bars, bolt, live */
   --bolt-red-text: #E83E39;  /* small red text (≥4.5:1) */
   --bolt-on-red: #FFFFFF;  /* text on red fills */
-  --bolt-dock-bg: #0A0A0A;  /* player dock field */
-  --bolt-dock-muted: #A2A2A2;  /* dock secondary text */
+  --bolt-dock-bg: #1C1C1F;  /* player dock field */
+  --bolt-dock-muted: #9A9AA1;  /* dock secondary text */
   --bolt-scrim: rgba(0,0,0,0.62);  /* modal backdrop */
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bolt-bg: #101010;  /* page field */
-  --bolt-fg: #F4F4F4;  /* primary text, heavy rules */
-  --bolt-muted: #9C9C9C;  /* secondary text (≥4.5:1) */
-  --bolt-rule: #2E2E2E;  /* dividers */
-  --bolt-panel: #1B1B1B;  /* raised/sub panels (request band) */
-  --bolt-field: #1B1B1B;  /* input fill */
+  --bolt-bg: #0C0C0D;  /* page field */
+  --bolt-fg: #F3F3F1;  /* primary text, heavy rules */
+  --bolt-muted: #9A9AA1;  /* secondary text (≥4.5:1), edges of controls */
+  --bolt-rule: #2E2E33;  /* dividers only, never the sole edge of a control */
+  --bolt-panel: #1C1C1F;  /* raised/sub panels (request band) */
+  --bolt-field: #1C1C1F;  /* input fill */
   --bolt-red: #E10600;  /* brand red: fills, bars, bolt, live */
   --bolt-red-text: #E83E39;  /* small red text (≥4.5:1) */
   --bolt-on-red: #FFFFFF;  /* text on red fills */
-  --bolt-dock-bg: #0A0A0A;  /* player dock field */
-  --bolt-dock-muted: #A2A2A2;  /* dock secondary text */
+  --bolt-dock-bg: #1C1C1F;  /* player dock field */
+  --bolt-dock-muted: #9A9AA1;  /* dock secondary text */
   --bolt-scrim: rgba(0,0,0,0.62);  /* modal backdrop */
   color-scheme: dark;
 }

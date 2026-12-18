@@ -58,7 +58,7 @@
   letter-spacing: 0.2em;
 }
 
-/* Small red text fails 4.5:1 on the light dock field; "Live" reads in dock ink and the red
+/* Small red text fails 4.5:1 on the dark dock field; "Live" reads in dock ink and the red
    bolt beside it carries the live state. */
 .dock.dock[data-state='playing'] .dock__status.dock__status,
 .dock.dock[data-state='buffering'] .dock__status.dock__status {
