@@ -1,6 +1,6 @@
 ---
 /**
- * THE BOLT — masthead. Inline lockup, then the nav: Played, Request, a skewed outlined
+ * THE BOLT — masthead. Inline lockup, then the nav: Played, Request, Schedule, a skewed outlined
  * Contact button (opens the contact dialog), and the theme toggle.
  *
  *   home — nav anchors are same-page (#played); elsewhere they point back at /#played.
@@ -28,6 +28,7 @@ const base = home ? '' : '/';
     <nav class="mast__nav t-label" id="mast-nav" aria-label="Primary">
       <a href={`${base}#played`}>Played</a>
       <a href={`${base}#request`}>Request</a>
+      <a href="/schedule">Schedule</a>
       <button class="slant slant--sm" type="button" data-contact-open><span>Contact</span></button>
     </nav>
     <ThemeToggle />

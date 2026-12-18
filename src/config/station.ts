@@ -2,19 +2,11 @@
  * THE BOLT — station configuration.
  *
  * One place for the facts that make this station this station: identity, mounts, brand ink,
- * faces, schedule, timezone, and where listener mail lands. The dock and the proxy read
+ * faces, timezone, and where listener mail lands. The dock and the proxy read
  * from here; nothing station-specific should be hardcoded in a component.
  */
 
 import type { StreamFeed } from '@clubfm/player';
-
-export interface Show {
-  /** Start hour, 24h, in the station timezone. */
-  start: number;
-  /** End hour, 24h (24 = midnight). */
-  end: number;
-  name: string;
-}
 
 export const station = {
   name: 'The BOLT',
@@ -32,7 +24,7 @@ export const station = {
     slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? 'clubfm-the-bolt',
     /**
      * The Rotavox widget script, for the home page's song on air, SongRank, Just played and
-     * Request. In production thebolt.stream/rotavox/* is the Rotavox Site's Worker (site ADR-0001,
+     * Request, and for /schedule. In production thebolt.stream/rotavox/* is the Rotavox Site's Worker (site ADR-0001,
      * option A), so it's same-origin. `astro dev` has no /rotavox: set PUBLIC_ROTAVOX_WIDGET to
      * https://thebolt.stream/rotavox/widget/v1.js there.
      */
@@ -112,22 +104,13 @@ export const station = {
   },
 
   /** Station ops timezone (Pacific) — used only in operator-facing artifacts (the SongRank
-   *  digest email). Everything a VISITOR sees — clock, schedule marking, play times — renders
+   *  digest email). Everything a VISITOR sees — clock, shows, play times — renders
    *  in the visitor's own local timezone, client-side. */
   timezone: 'America/Los_Angeles',
-  shows: [
-    { start: 6, end: 10, name: 'Morning Load' },
-    { start: 10, end: 15, name: 'Day Shift' },
-    { start: 15, end: 19, name: 'Drive' },
-    { start: 19, end: 24, name: 'The Active Hours' },
-    { start: 0, end: 6, name: 'Third Shift' },
-  ] as Show[],
 
-  /** Reserved home-page slots, off until their backends exist. Build-time flags: set
-   *  DAYPART_ENABLED / SPINDEX_ENABLED to "true" in the build env to show the slot. */
+  /** Reserved home-page slot, off until its backend exists. Build-time flag: set
+   *  SPINDEX_ENABLED to "true" in the build env to show the slot. */
   features: {
-    /** Daypart label on the ON AIR row. */
-    daypart: import.meta.env.DAYPART_ENABLED === 'true',
     /** SPINDEX track-file panel under SongRank (future API keyed by title + artist). */
     spindex: import.meta.env.SPINDEX_ENABLED === 'true',
   },

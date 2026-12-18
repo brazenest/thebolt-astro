@@ -58,3 +58,29 @@
   margin: 0;
   color: var(--bolt-muted);
 }
+
+/* /schedule: the Rotavox week, laid into the page. Colours come from home.css. */
+/* One long word: sized to fit a 320px phone on its line. */
+.sched-page .log__h {
+  font-size: clamp(38px, 14cqi, 88px);
+}
+.sched {
+  margin: 0 -16px; /* the widget pads its rows by 16px; pull them back to the page's edge */
+  --rvx-list-height: none; /* the page scrolls, not a box inside it */
+}
+rotavox-schedule::part(row) {
+  border-top: 1px solid var(--bolt-rule);
+}
+rotavox-schedule::part(row-now) {
+  background: var(--bolt-panel);
+  box-shadow: inset 6px 0 0 var(--bolt-red);
+}
+rotavox-schedule::part(row-title) {
+  font-stretch: var(--bolt-title-stretch);
+  font-weight: 700;
+  font-size: 20px;
+}
+rotavox-schedule::part(row-time) {
+  font-family: var(--bolt-mono);
+  font-size: 13px;
+}
