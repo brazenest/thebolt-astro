@@ -1,0 +1,45 @@
+---
+/**
+ * THE BOLT — /schedule. The week's shows, from Rotavox's schedule widget: what's saved under
+ * Format › Shows there, with any special hours, so nothing is kept here by hand.
+ *
+ * Times are the visitor's own (timezone="listener"); the show on now is the same one everywhere.
+ * Standing rule (see about.astro): show names and hours only, never what makes up an hour.
+ */
+import Base from '../layouts/Base.astro';
+import SiteMast from '../components/SiteMast.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ContactDialog from '../components/ContactDialog.astro';
+import { station } from '../config/station';
+---
+
+<Base
+  title={`Schedule — This Week on ${station.name} | A CLUBFM Station`}
+  description={`What's on ${station.name} this week: every show on Vegas's rock station, in your own time, with the one on air now.`}
+>
+  <div class="site">
+    <SiteMast />
+
+    <main class="log page sched-page wrap">
+      <a class="log__back t-mono" href="/">← Back to on air</a>
+
+      <div class="log__intro">
+        <h1 class="log__h t-display">Schedule</h1>
+        <p class="log__copy">This week on {station.name}, in your own time.</p>
+      </div>
+
+      <rotavox-schedule class="sched" station={station.rotavox.slug} timezone="listener" heading=""></rotavox-schedule>
+      <noscript><p class="log__copy">The schedule needs JavaScript to load.</p></noscript>
+    </main>
+
+    <SiteFooter />
+  </div>
+
+  <ContactDialog />
+
+  <script is:inline type="module" src={station.rotavox.widget}></script>
+  <script>
+    import '../scripts/widgets.ts';
+    import '../scripts/contact.ts';
+  </script>
+</Base>

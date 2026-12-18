@@ -10,7 +10,8 @@
 rotavox-now-playing,
 rotavox-songrank,
 rotavox-recent,
-rotavox-request {
+rotavox-request,
+rotavox-schedule {
   display: block;
   --rvx-bg: var(--bolt-bg);
   --rvx-fg: var(--bolt-fg);
@@ -26,7 +27,8 @@ rotavox-request {
 /* Laid into the page, not boxed: no frame, no field of their own. */
 rotavox-now-playing::part(frame),
 rotavox-songrank::part(frame),
-rotavox-recent::part(frame) {
+rotavox-recent::part(frame),
+rotavox-schedule::part(frame) {
   border: 0;
   background: transparent;
 }
@@ -49,6 +51,33 @@ rotavox-recent::part(frame) {
 /* The widget pads its own box by 16px; pull it back to the page's edge. */
 .np {
   margin: -16px -16px -4px;
+}
+/* The show on now, on the ON AIR row: the place the widget keeps for the station's name. */
+.np-box {
+  position: relative;
+}
+.np-show {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: calc(100% - 136px); /* clear of the ON AIR tag */
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.np-show[hidden] {
+  display: none;
+}
+.np-show__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 rotavox-now-playing::part(onair) {
   padding: 6px 14px;
@@ -306,6 +335,12 @@ rotavox-request::part(frame) {
   flex-direction: column;
   gap: 20px;
   padding: 48px var(--bolt-gutter) 24px;
+}
+.shows[hidden] {
+  display: none;
+}
+.shows__all {
+  align-self: flex-start;
 }
 .shows__h {
   margin: 0;

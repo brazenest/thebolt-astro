@@ -1,61 +1,75 @@
-import { describe, expect, it } from 'vitest';
-import { hourLabel, localRange, showOnAir, stationHourAt, stationRange, zoneOffset } from './shows';
-import type { Show } from '../config/station';
+import { describe, expect, it, vi } from 'vitest';
+import { hourLabel, loadShows, showsFrom, type Schedule } from './shows';
 
 const PT = 'America/Los_Angeles';
-const shows: Show[] = [
-  { start: 6, end: 10, name: 'Morning Load' },
-  { start: 10, end: 15, name: 'Day Shift' },
-  { start: 15, end: 19, name: 'Drive' },
-  { start: 19, end: 24, name: 'The Active Hours' },
-  { start: 0, end: 6, name: 'Third Shift' },
-];
+
+// Friday 2026-12-18 from 8 AM Pacific, as Rotavox answers.
+const schedule: Schedule = {
+  until: '2026-12-19T16:00:00.000Z',
+  blocks: [
+    { start: '2026-12-18T16:00:00.000Z', end: '2026-12-18T22:00:00.000Z', name: 'Full Footprint' },
+    { start: '2026-12-18T22:00:00.000Z', end: '2026-12-19T01:00:00.000Z', name: 'Home Drive', special: true },
+    { start: '2026-12-19T01:00:00.000Z', end: '2026-12-19T13:00:00.000Z', name: 'Wind Down' },
+    { start: '2026-12-19T13:00:00.000Z', end: '2026-12-19T16:00:00.000Z', name: 'Continental' },
+  ],
+};
 
 describe('hour labels', () => {
   it('writes compact twelve-hour times', () => {
     expect(hourLabel(0)).toBe('12a');
-    expect(hourLabel(6)).toBe('6a');
     expect(hourLabel(12)).toBe('12p');
     expect(hourLabel(15)).toBe('3p');
     expect(hourLabel(24)).toBe('12a');
     expect(hourLabel(19, 30)).toBe('7:30p');
   });
+});
 
-  it('writes a show in the station zone', () => {
-    expect(stationRange(shows[0])).toBe('6a–10a');
-    expect(stationRange(shows[3])).toBe('7p–12a');
+describe('the shows from now', () => {
+  const now = new Date('2026-12-18T17:30:00Z');
+
+  it('starts with the show on now, which has no known start', () => {
+    expect(showsFrom(schedule, now, PT, 4)).toEqual([
+      { name: 'Full Footprint', when: 'Until 2p', now: true, special: false },
+      { name: 'Home Drive', when: '2p–5p', now: false, special: true },
+      { name: 'Wind Down', when: '5p–5a', now: false, special: false },
+      // It runs into the end of the answer, so its end isn't claimed.
+      { name: 'Continental', when: 'Sat from 5a', now: false, special: false },
+    ]);
+  });
+
+  it('moves on at the instant a show ends', () => {
+    expect(showsFrom(schedule, new Date('2026-12-18T21:59:59Z'), PT, 1)[0].name).toBe('Full Footprint');
+    expect(showsFrom(schedule, new Date('2026-12-18T22:00:00Z'), PT, 1)[0]).toMatchObject({ name: 'Home Drive', when: 'Until 5p', now: true });
+  });
+
+  it("writes a visitor's own hours and day, with the same show on now", () => {
+    const london = showsFrom(schedule, now, 'Europe/London', 3);
+    expect(london.map((s) => s.when)).toEqual(['Until 10p', '10p–1a', 'Sat 1a–1p']);
+    expect(london[0]).toMatchObject({ name: 'Full Footprint', now: true });
+    expect(showsFrom(schedule, now, 'Asia/Kolkata', 2)[1].when).toBe('Sat 3:30a–6:30a');
+  });
+
+  it('has nothing to say once the answer has run out', () => {
+    expect(showsFrom(schedule, new Date('2026-12-20T00:00:00Z'), PT, 4)).toEqual([]);
   });
 });
 
-describe('the station clock', () => {
-  it('knows Pacific in winter and summer', () => {
-    expect(zoneOffset(PT, new Date('2026-12-11T12:00:00Z'))).toBe(-480);
-    expect(zoneOffset(PT, new Date('2026-07-01T12:00:00Z'))).toBe(-420);
+describe('asking Rotavox', () => {
+  const config = { api: 'https://app.rotavox.com/', slug: 'the bolt' };
+  const answer = (body: unknown, status = 200) =>
+    vi.fn<typeof fetch>().mockImplementation(async () => new Response(JSON.stringify(body), { status }));
+
+  it('asks for the station by its public address', async () => {
+    const f = answer(schedule);
+    expect(await loadShows(config, f)).toEqual(schedule);
+    expect(f.mock.calls[0][0]).toBe('https://app.rotavox.com/api/public/v1/stations/the%20bolt/schedule?days=2');
   });
 
-  it('finds the instant of a station hour', () => {
-    const now = new Date('2026-12-11T20:00:00Z'); // noon PT
-    expect(stationHourAt(PT, 6, now).toISOString()).toBe('2026-12-11T14:00:00.000Z');
-    expect(stationHourAt(PT, 24, now).toISOString()).toBe('2026-12-12T08:00:00.000Z');
-  });
-
-  it('marks the show on air', () => {
-    expect(showOnAir(shows, PT, new Date('2026-12-11T20:00:00Z'))?.name).toBe('Day Shift'); // 12p PT
-    expect(showOnAir(shows, PT, new Date('2026-12-11T10:30:00Z'))?.name).toBe('Third Shift'); // 2:30a PT
-    expect(showOnAir(shows, PT, new Date('2026-12-12T03:00:00Z'))?.name).toBe('The Active Hours'); // 7p PT
-  });
-});
-
-describe('a visitor elsewhere', () => {
-  const now = new Date('2026-12-11T20:00:00Z');
-
-  it('sees the hours in their own zone', () => {
-    expect(localRange(shows[0], PT, now, 'America/Chicago')).toBe('8a–12p');
-    expect(localRange(shows[0], PT, now, 'Europe/London')).toBe('2p–6p');
-    expect(localRange(shows[3], PT, now, 'Asia/Kolkata')).toBe('8:30a–1:30p');
-  });
-
-  it('sees Pacific unchanged in Pacific', () => {
-    expect(localRange(shows[2], PT, now, PT)).toBe('3p–7p');
+  it('tells "not sharing" from "no answer"', async () => {
+    expect(await loadShows(config, answer({}, 404))).toBe('off');
+    expect(await loadShows({ ...config, slug: '' }, answer(schedule))).toBe('off');
+    expect(await loadShows(config, answer({}, 429))).toBeNull();
+    expect(await loadShows(config, answer({ nope: true }))).toBeNull();
+    expect(await loadShows(config, vi.fn().mockRejectedValue(new Error('offline')))).toBeNull();
   });
 });
